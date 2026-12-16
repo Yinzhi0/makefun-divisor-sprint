@@ -62,7 +62,9 @@ def pollard_brent(n):
         seed = (seed * 6364136223846793005 + 1442695040888963407) & ((1 << 64) - 1)
         y = seed % n
         c = (seed >> 17) % (n - 1) + 1
-        m = 128
+        # Batch 256 steps between gcd calls: fewer gcds on the hard
+        # semiprimes, still fine-grained enough to isolate one factor.
+        m = 256
         g = r = q = 1
         x = ys = 0
         while g == 1:
